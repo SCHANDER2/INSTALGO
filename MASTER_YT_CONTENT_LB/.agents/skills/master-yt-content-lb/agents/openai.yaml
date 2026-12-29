@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube Content LB"
+  short_description: "Develop Shorts, long videos and retention experiments"
+  default_prompt: "Use $master-yt-content-lb to plan a Short and a longer episode from one real event."

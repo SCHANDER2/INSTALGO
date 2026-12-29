@@ -1,0 +1,44 @@
+[
+  {
+    "id": "relight",
+    "pov": "the surprised friend",
+    "payoff": "a candle relights",
+    "audio": "breath",
+    "overlays": 0,
+    "shots": [
+      {
+        "source": "wick",
+        "seconds": 1.1
+      },
+      {
+        "source": "face",
+        "seconds": 1.9
+      },
+      {
+        "source": "laugh",
+        "seconds": 2.4
+      }
+    ]
+  },
+  {
+    "id": "hidden",
+    "pov": "the person behind the cake",
+    "payoff": "the camera catches the spare candle",
+    "audio": "chair creak",
+    "overlays": 0,
+    "shots": [
+      {
+        "source": "hands",
+        "seconds": 1.2
+      },
+      {
+        "source": "wick",
+        "seconds": 1.3
+      },
+      {
+        "source": "pocket",
+        "seconds": 2.6
+      }
+    ]
+  }
+]

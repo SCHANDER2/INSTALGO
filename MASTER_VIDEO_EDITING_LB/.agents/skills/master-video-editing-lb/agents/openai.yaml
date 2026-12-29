@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Editing LB"
+  short_description: "Cut, reframe, mix and check a local video timeline"
+  default_prompt: "Use $master-video-editing-lb to choose takes, build a timeline and check the exported cut."

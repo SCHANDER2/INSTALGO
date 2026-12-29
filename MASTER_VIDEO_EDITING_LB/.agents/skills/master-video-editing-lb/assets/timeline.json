@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "shots": [
+    {
+      "id": "reach",
+      "file": "media/hand.mov",
+      "in_s": 1.2,
+      "frames": 27,
+      "mode": "fill",
+      "x": 0.42,
+      "y": 0.5,
+      "purpose": "Follow the fingers toward the switch"
+    },
+    {
+      "id": "lamp",
+      "file": "media/lamp.mp4",
+      "in_s": 0.5,
+      "frames": 45,
+      "speed": 0.5,
+      "mode": "fill",
+      "x": 0.65,
+      "purpose": "Hold the small change in the filament at half speed from a 60 fps take"
+    },
+    {
+      "id": "result",
+      "file": "media/room.jpg",
+      "frames": 48,
+      "mode": "fit",
+      "purpose": "Show the entire room after the light switches on"
+    }
+  ],
+  "audio": [
+    {
+      "file": "media/room.wav",
+      "start_frame": 0,
+      "frames": 120,
+      "gain_db": -13,
+      "fade_frames": 3
+    },
+    {
+      "file": "media/click.wav",
+      "start_frame": 26,
+      "frames": 9,
+      "gain_db": -5,
+      "fade_frames": 1
+    }
+  ]
+}

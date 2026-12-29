@@ -1,0 +1,100 @@
+{
+  "platform": "youtube",
+  "audience_interest": "First-time makers asked why a desk lamp works indoors but disappears in sunlight.",
+  "research": [
+    {
+      "date": "2026-01-15",
+      "region": "Fictional English-language workshop",
+      "source": "Fictional viewer screening of a prototype test",
+      "observation": "The failure is clearer once both lighting conditions appear.",
+      "adaptation": "Compare a missed flash with the actual cause."
+    }
+  ],
+  "story": {
+    "duration_s": 12,
+    "hooks": {
+      "A": "Start with the observer missing a flash",
+      "B": "Start with curtains moving over a lit lamp"
+    },
+    "payoff": "Repeat the flash test with a cardboard shade under the same light.",
+    "sound": "Use the same recorded button press and dry room tone in each cut."
+  },
+  "experiment": {
+    "change": "Only the opening picture from 0 to 1.5 seconds",
+    "fixed": "Length, audio, remaining frames, cover, caption and audience type",
+    "primary": "avg_watch_s",
+    "next_test": "Keep the better opening and replace the parts list with one constant-exposure comparison. Measure the same interval again."
+  },
+  "snapshots": [
+    {
+      "variant": "A",
+      "post": "sample-A",
+      "account": "fictional",
+      "audience": "organic",
+      "hours": 24,
+      "duration_s": 12,
+      "source": "Fictional measurements",
+      "date": "2026-01-17",
+      "avg_watch_s": 6.6,
+      "views": 1000,
+      "shares": 16,
+      "curve": [
+        [
+          0,
+          100
+        ],
+        [
+          1.5,
+          75
+        ],
+        [
+          4,
+          70
+        ],
+        [
+          6,
+          50
+        ],
+        [
+          10,
+          48
+        ]
+      ]
+    },
+    {
+      "variant": "B",
+      "post": "sample-B",
+      "account": "fictional",
+      "audience": "organic",
+      "hours": 24,
+      "duration_s": 12,
+      "source": "Fictional measurements",
+      "date": "2026-01-17",
+      "avg_watch_s": 7.2,
+      "views": 1500,
+      "shares": 18,
+      "curve": [
+        [
+          0,
+          100
+        ],
+        [
+          1.5,
+          86
+        ],
+        [
+          4,
+          82
+        ],
+        [
+          6,
+          58
+        ],
+        [
+          10,
+          54
+        ]
+      ]
+    }
+  ]
+}

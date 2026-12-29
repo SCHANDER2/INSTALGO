@@ -1,0 +1,25 @@
+{
+  "duration_s": 154,
+  "sections": [
+    {
+      "start": 0,
+      "title": "The missed signal"
+    },
+    {
+      "start": 18,
+      "title": "How the lamp works"
+    },
+    {
+      "start": 54,
+      "title": "Testing in daylight"
+    },
+    {
+      "start": 91,
+      "title": "A paper shade"
+    },
+    {
+      "start": 130,
+      "title": "Repeating the test"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+variant,viewer,theme,reaction,second,note
+A,v1,opening,liked,0.6,The first click made the problem obvious
+A,v2,opening,neutral,,The opening was fine
+B,v3,explanation,disliked,4.8,The wiring list came too early
+B,v3,explanation,disliked,4.9,This point came up again
+B,v4,explanation,confused,5.1,I could not tell what had changed
+B,v5,opening,liked,1.0,The new start made me curious

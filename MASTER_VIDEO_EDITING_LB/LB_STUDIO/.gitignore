@@ -1,0 +1,16 @@
+private/
+out/
+__pycache__/
+*.pyc
+.env*
+*.csv
+*.json
+*.mp4
+*.wav
+*.jpg
+*.jpeg
+*.png
+*.mov
+*.m4a
+*.xlsx
+*.html

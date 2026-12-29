@@ -1,0 +1,10 @@
+[
+  {
+    "id": "switch",
+    "timeline": "timeline.json",
+    "pov": "a visitor finding the switch in the dark",
+    "payoff": "the light reveals the whole room",
+    "audio": "light switch and room tone",
+    "overlays": 0
+  }
+]

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Instagram Content LB"
+  short_description: "Plan and test distinctive Reels, Stories and carousels"
+  default_prompt: "Use $master-insta-content-lb to turn these clips into a Reel with three opening choices and a shot list."
