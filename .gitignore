@@ -33,3 +33,9 @@ insights/
 
 out/
 *.bundle
+
+# Local review files, including duplicate download names.
+instalgo-draft*.json
+study*.json
+viewers*.csv
+!**/assets/viewers.csv

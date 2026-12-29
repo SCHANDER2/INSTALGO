@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Cut review · INSTALGO</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f5ee;--ink:#182a25;--muted:#50625c;--line:#c7d0c7;--green:#175d4a;--lime:#d8f685;--orange:#ffb277}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:0 clamp(16px,4vw,54px) 60px}
+nav,.row,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{justify-content:space-between;border-bottom:1px solid var(--line);padding:21px 0}
+nav b{font-size:20px;letter-spacing:-1px}
+nav b:before{content:"";display:inline-block;width:23px;height:16px;transform:skew(-24deg);background:linear-gradient(90deg,var(--green) 39%,transparent 39% 55%,var(--green) 55%);margin:0 10px 0 4px}
+nav span,.tag,.step,summary{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+header{padding:34px 0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.02;letter-spacing:-.06em;max-width:840px}
+h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.04em;line-height:1.14}
+h3{font-size:17px}
+header p{max-width:670px;margin:16px 0 20px;font-size:17px}
+p,.hint{color:var(--muted)}
+.hint,small{font-size:14px}
+.actions{gap:10px}
+button,.file{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:white;border:1px solid var(--ink);font:650 14px/1.2 system-ui;min-height:42px;padding:10px 16px;border-radius:6px;cursor:pointer;width:auto;margin:0}
+.quiet,.file{color:var(--ink);background:transparent;border-color:#95a49b}
+button:hover,.file:hover{background:var(--green);color:white}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,.file:focus-within{outline:3px solid #218a79;outline-offset:2px}
+.file input{height:1px;width:1px;position:absolute;clip-path:inset(50%)}
+section{border-top:1px solid var(--line);padding:24px 0 30px}
+.step{color:var(--green);margin-right:12px}
+.hint{margin:7px 0 12px;max-width:800px}
+.grid,.trio,.cards,.metric-row{display:grid;gap:12px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio{grid-template-columns:1fr .7fr 1.4fr}
+.metric-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid>*,.trio>*,.metric-row>*{min-width:0}
+label{display:block;font-size:14px;font-weight:650;margin-top:13px}
+input,textarea,select{display:block;margin-top:5px;background:#fffefa;width:100%;border:1px solid #b0beb5;border-radius:5px;color:var(--ink);font:400 16px/1.35 system-ui;padding:10px;min-height:44px}
+textarea{resize:vertical;min-height:76px}
+::placeholder{color:#69766e;opacity:1}
+.cards{margin:20px 0}
+.panel{border:1px solid var(--line);background:#eeefe7;padding:17px;border-radius:10px;min-width:0}
+.tag{display:inline-block;background:var(--lime);color:var(--ink);border-radius:4px;padding:4px 8px;margin-right:9px}
+.b{background:var(--orange)}
+.panel label{margin-top:10px}
+details{margin-top:18px}
+summary{cursor:pointer;color:var(--green);padding:8px 0}
+.entry{border-left:3px solid var(--green);padding:0 0 6px 12px;margin:16px 0}
+.entry .fields{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}
+.entry .actions{margin-top:8px}
+.entry label{margin:0}
+.entry button{min-height:34px;padding:6px 10px}
+.end{border-radius:12px;background:var(--ink);color:white;padding:clamp(18px,3vw,32px)}
+.end p{color:#d2ddd6;margin-top:8px}
+.end button{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.end .quiet{background:transparent;color:white;border-color:#8a9d96}
+.end button:hover{background:white;color:var(--ink)}
+#report{overflow-wrap:anywhere}
+#report h3{color:var(--lime);margin-top:20px}
+#report p{white-space:pre-wrap}
+.bar{height:8px;background:#45564e;margin:7px 0 12px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime)}
+.bar i.b{background:var(--orange)}
+#notice:not(:empty){padding:9px 12px;border-left:4px solid #94712b;background:#fff3ce;margin:14px 0 0}
+#warning{color:#ffd295;font-weight:650}
+[hidden]{display:none!important}
+footer{font-size:14px;margin-top:24px;color:var(--muted)}
+@media(max-width:720px){.grid,.cards,.trio{grid-template-columns:1fr;gap:0}.cards{gap:12px}.metric-row{grid-template-columns:1fr 1fr}.panel{padding:13px}.actions{gap:8px}nav span{font-size:10px}.entry .fields{grid-template-columns:1fr 1fr}.actions button,.file{flex-grow:1}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>INSTALGO</b><span>Cut review &nbsp; / &nbsp; Offline</span></nav>
+<header>
+<h1>Which moment earns<br> the next second?</h1>
+<p>Put two openings side by side. Mark where people lost the story and choose one change for the next cut.</p>
+<div class="actions">
+<button id="example">Try a fictional review</button>
+<button id="blank" class="quiet">Start fresh</button>
+<button id="save" class="quiet">Save draft</button>
+<label class="file">Open draft<input type="file" id="open" accept=".json"></label>
+</div>
+<div class="hint">Everything stays in this tab until you save a file. Closing the page discards unsaved work. Use anonymous codes and paraphrase feedback.</div>
+<div id="notice" role="status"></div>
+</header>
+<form id="sheet" autocomplete="off">
+<section>
+<h2><span class="step">01</span>Set up the test</h2>
+<div class="trio">
+<label>Platform<select id="platform"><option value="instagram">Instagram</option><option value="youtube">YouTube</option></select><small id="lockHint" hidden>Set both cuts to No measurements to switch platforms. Switching clears post data.</small></label>
+<label>Length in seconds<input id="duration" type="number" min="0.001" step="any" required placeholder="12"></label>
+<label>Primary measure<select id="measure"><option value="watch">Average watch time</option><option id="rateOption" value="share">Shares per 1,000 reached</option></select></label>
+</div>
+<label>What does the audience want to understand?<input id="question" required maxlength="600" placeholder="Why did the runner turn around?"></label>
+<details id="research"><summary>Record a reference or trend observation</summary>
+<p class="hint">Log something you actually saw. Keep the observation separate from your interpretation. One example alone cannot establish a trend.</p>
+<div id="sources"></div>
+<button type="button" class="quiet" id="addSource">+ Reference</button></details>
+<div class="cards">
+<div class="panel"><h3><span class="tag">Cut A</span>Opening</h3><label>First thing we see<textarea id="hookA" required maxlength="600" placeholder="Wide shot of all four runners"></textarea></label></div>
+<div class="panel"><h3><span class="tag b">Cut B</span>Alternative</h3><label>First thing we see<textarea id="hookB" required maxlength="600" placeholder="A hand closing on the baton"></textarea></label></div>
+</div>
+<div class="grid">
+<label>Payoff<input id="payoff" required maxlength="600" placeholder="The baton comes straight back"></label>
+<label>Sound cue or intentional silence<input id="sound" required maxlength="600" placeholder="One breath on the catch"></label>
+<label>One thing that changes<input id="change" required maxlength="600" placeholder="Opening picture for 1.5 seconds"></label>
+<label>What stays the same?<input id="fixed" required maxlength="600" placeholder="Narration, runtime, rest of cut"></label>
+</div>
+</section>
+<section>
+<h2><span class="step">02</span>Listen to viewers</h2>
+<p class="hint">Ask what they remember before asking which cut they prefer. Reuse a viewer code for the same person. Use short themes like framing, pace or sound.</p>
+<div id="reactions"></div>
+<button type="button" class="quiet" id="addViewer">+ Viewer reaction</button>
+</section>
+<section>
+<h2><span class="step">03</span>Compare the same window</h2>
+<p class="hint">Optional. Leave unknown numbers blank. Add each post independently. Only compare the same audience type, account and age after posting. Check that your traffic sources and metric definitions agree.</p>
+<div id="metrics" class="cards"></div>
+<label>One next edit to test<input id="next" required maxlength="600" placeholder="Use the wide shot at the return and keep the new opening"></label>
+<label>What would make you reverse it? <small>(saved with draft)</small><input id="guard" maxlength="600" placeholder="Return to A if viewers still miss who receives the baton"></label>
+</section>
+<div class="end">
+<h2>Review the evidence</h2>
+<p class="hint">You can review a preview before either cut is published. Download both input files to use this study with the Python tools.</p>
+<div class="actions">
+<button type="submit">Compare cuts</button>
+<button type="submit" class="quiet" value="study">Save study.json</button>
+<button type="submit" class="quiet" value="csv">Save viewers.csv</button>
+</div>
+<p id="warning" role="alert"></p>
+<div id="report" aria-live="polite"></div>
+</div>
+</form>
+<footer>INSTALGO · No network requests, sign-in or automatic storage. Save private drafts and results outside public repositories.</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const cuts = ["A", "B"];
+const fieldIds = ["platform","duration","measure","question","hookA","hookB","payoff","sound","change","fixed","next","guard"];
+const metricIds = ["post","account","audience","hours","date","source","watch","shares","base","curve"];
+const fields = (node, css) => [...node.querySelectorAll(css)];
+const make = (tag, text, parent) => {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+};
+const get = id => $(id).value.trim();
+const ensure = (ok, msg) => { if (!ok) throw new Error(msg); };
+const code = "[A-Za-z0-9_\\-]{1,48}";
+let dirty = false, fictional = false;
+for (const cut of cuts) {
+  const box = make("div", "", $("metrics"));
+  box.className = "panel";
+  box.innerHTML = `
+    <h3><span class="tag ${cut==="B"?"b":""}">Cut ${cut}</span>Post data</h3>
+    <label>Measurement status<select id="status${cut}"><option value="none">No measurements</option><option value="measured">Add a snapshot</option></select></label>
+    <fieldset hidden disabled id="stats${cut}" style="border:0;padding:0;margin:0;min-width:0">
+    <div class="grid">
+    <label>Post code<input required id="post${cut}" pattern="${code}" placeholder="post-${cut}"></label>
+    <label>Account alias<input required id="account${cut}" maxlength="100" placeholder="channel1"></label>
+    <label>Audience type<input required id="audience${cut}" maxlength="100" placeholder="organic"></label>
+    <label>Age in hours<input required id="hours${cut}" type="number" step="any" min="0.001" placeholder="24"></label>
+    </div>
+    <label>Observation date<input required id="date${cut}" type="date"></label>
+    <label>Source<input required id="source${cut}" maxlength="200" placeholder="Creator dashboard"></label>
+    <div class="metric-row">
+    <label>Avg watch (s)<input id="watch${cut}" type="number" step="any" min="0"></label>
+    <label>Shares<input id="shares${cut}" type="number" min="0"></label>
+    <label><span id="baseLabel${cut}">Reach</span><input id="base${cut}" type="number" min="0"></label>
+    </div>
+    <label>Retention · seconds, percent per line<textarea id="curve${cut}" placeholder="0,100&#10;4,82&#10;6,58"></textarea></label>
+    </fieldset>`;
+}
+function sync() {
+  const ig = get("platform")==="instagram";
+  $("rateOption").textContent = ig ? "Shares per 1,000 reached" : "Shares per 1,000 views";
+  for (const c of cuts) {
+    $("baseLabel"+c).textContent = ig ? "Reach" : "Views";
+    const stats = $("stats"+c);
+    stats.disabled = stats.hidden = get("status"+c)!=="measured";
+  }
+  $("platform").disabled = cuts.some(c=>get("status"+c)==="measured");
+  $("lockHint").hidden = !$("platform").disabled;
+}
+function invalidate() {
+  dirty = true;
+  $("warning").textContent = "";
+  $("report").replaceChildren();
+  sync();
+}
+const reactionFields = ["variant","viewer","theme","reaction","second","note"];
+const sourceFields = ["date","source","region","observation","adaptation"];
+function addRow(group, values={}) {
+  const isViewer = group==="reactions";
+  const row = make("div","",$(group));
+  row.className = "entry";
+  const box = make("div","",row);
+  box.className = "fields";
+  const labels = isViewer ? ["Cut","Viewer code","Theme","Reaction","Second (optional)"] : ["Date","Reference","Region / language"];
+  const keys = isViewer ? reactionFields : sourceFields;
+  const longLabels = {note:"Short anonymous paraphrase", observation:"What did you see?", adaptation:"What will you try?"};
+  keys.forEach((key,i)=>{
+    const label = make("label",labels[i] || longLabels[key],labels[i]?box:row);
+    const list = key==="variant"?cuts:key==="reaction"?["liked","disliked","confused","neutral"]:null;
+    const input = make(list?"select":"input","",label);
+    input.name = key;
+    input.required = key!=="second";
+    if(list) list.forEach(t=>make("option",t,input));
+    else if(key==="second") Object.assign(input,{type:"number",min:"0",step:"any"});
+    else if(key==="date") input.type="date";
+    else if(key==="viewer" || key==="theme") Object.assign(input,{pattern:code,placeholder:key==="theme"?"framing":"v1",title:"Use letters, digits, underscores or hyphens"});
+    else input.maxLength=600;
+    if(typeof values[key]==="string") input.value=values[key];
+  });
+  const remove=make("button","Remove",make("div","",row));
+  remove.parentNode.className="actions";
+  remove.type="button";
+  remove.className="quiet";
+  remove.onclick=()=>{row.remove();invalidate();};
+  invalidate();
+}
+const rows = group => fields($(group),".entry").map(row=>Object.fromEntries(fields(row,"input,select").map(el=>[el.name,el.value.trim()])));
+const snapshotFields = cuts.flatMap(c=>["status",...metricIds].map(k=>k+c));
+const ids = [...fieldIds,...snapshotFields];
+function draft(){
+  return {version:1,fictional,values:Object.fromEntries(ids.map(k=>[k,$(k).value])),
+          reactions:rows("reactions"),sources:rows("sources")};
+}
+function applyDraft(data) {
+  ensure(data?.version===1 && ids.every(k=>typeof data.values?.[k]==="string" &&
+    ($(k).tagName!=="SELECT" || [...$(k).options].some(o=>o.value===data.values[k]))), "Choose an INSTALGO draft file.");
+  for (const [group,keys] of [["reactions",reactionFields],["sources",sourceFields]]) {
+    ensure(Array.isArray(data[group]) && data[group].length<=2000 && data[group].every(entry=>keys.every(k=>typeof entry?.[k]==="string")), "Check the draft rows.");
+  }
+  $("sheet").reset();
+  ids.forEach(k=>$(k).value=data.values[k]);
+  for(const group of ["reactions","sources"]){
+    $(group).replaceChildren();
+    data[group].forEach(entry=>addRow(group,entry));
+  }
+  $("research").open=data.sources.length>0;
+  fictional=Boolean(data.fictional);
+  invalidate();
+  dirty=false;
+  $("notice").textContent=fictional?"Fictional example · Choose Start fresh before entering real results.":"";
+}
+const fresh = draft();
+const replaceOK = () => !dirty || confirm("Discard unsaved changes and replace this review?");
+function download(name,body,type){
+  const url=URL.createObjectURL(new Blob([body],{type}));
+  const a=make("a","",document.body);
+  a.href=url;a.download=name;a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+$("sheet").oninput=invalidate;
+$("sheet").onchange=e=>{
+  if(e.target.id==="platform"){
+    for (const key of snapshotFields) if(!key.startsWith("status")) $(key).value="";
+  }
+  invalidate();
+};
+$("addSource").onclick=()=>addRow("sources");
+$("addViewer").onclick=()=>addRow("reactions");
+$("save").onclick=()=>{download("instalgo-draft.json",JSON.stringify(draft(),null,2),"application/json");dirty=false;};
+$("blank").onclick=()=>{if(replaceOK())applyDraft(fresh);};
+$("open").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";
+  if(!file || !replaceOK())return;
+  try{
+    ensure(file.size<=5000000,"Choose a draft smaller than 5 MB.");
+    applyDraft(JSON.parse(await file.text()));
+    if(!fictional)$("notice").textContent="Draft loaded. Check the cuts and review the evidence.";
+  }catch(err){$("notice").textContent="Could not read this draft. "+err.message;}
+};
+const demo={
+  version:1,fictional:true,sources:[],
+  values:{...fresh.values,duration:"12",question:"Why does the last runner pass the baton back?",
+    hookA:"A wide shot shows all four runners.",hookB:"A hand closes around the baton.",
+    payoff:"The baton returns to the runner who dropped it.",sound:"One breath on the catch.",
+    change:"First 1.5 seconds of picture",fixed:"Sound, length, cover, caption and remaining frames",
+    next:"Keep the opening and hold a wider shot through the return.",guard:"Viewers still cannot tell who receives the baton.",
+    ...Object.fromEntries(cuts.flatMap((c,i)=>Object.entries({
+      status:"measured",post:"post-"+c,account:"example",audience:"organic",hours:"24",date:"2026-01-17",source:"Fictional screening",
+      watch:i?"7.2":"6.6",shares:i?"18":"16",base:i?"1500":"1000",
+      curve:i?"0,100\n1.5,86\n4,82\n6,58\n10,54":"0,100\n1.5,75\n4,70\n6,50\n10,48"
+    }).map(([k,v])=>[k+c,v])))},
+  reactions:[
+    {variant:"A",viewer:"v1",theme:"opening",reaction:"liked",second:"0.6",note:"I could see the whole group."},
+    {variant:"B",viewer:"v2",theme:"crop",reaction:"confused",second:"4.8",note:"Who took the baton?"},
+    {variant:"B",viewer:"v3",theme:"crop",reaction:"disliked",second:"5.1",note:"The hand disappeared."}
+  ]};
+$("example").onclick=()=>{if(replaceOK())applyDraft(demo);};
+sync();
+function parseCurve(value,length,cut){
+  if(!value)return [];
+  const curve=[];
+  for(const line of value.split(/\r?\n/)){
+    if(!line.trim())continue;
+    const pair=line.split(",").map(s=>s.trim());
+    ensure(pair.length===2 && pair.every(s=>/^(?:\d+\.?\d*|\.\d+)$/.test(s) && Number.isFinite(+s)),
+      "Cut "+cut+" needs one pair per line, such as 4,82.");
+    const [t,y]=pair.map(Number);
+    ensure(t<=length && (!curve.length || curve.at(-1)[0]<t),"Check retention times and order for "+cut+".");
+    curve.push([t,y]);
+  }
+  ensure(curve.length>=2,"Enter two or more samples for "+cut+" or leave retention blank.");
+  return curve;
+}
+function collect(){
+  const length=+get("duration"), platform=get("platform"), base=platform==="instagram"?"reach":"views";
+  const primary=get("measure")==="watch"?"avg_watch_s":"shares_per_1000_"+base;
+  const study={platform,audience_interest:get("question"),research:rows("sources"),
+    story:{duration_s:length,hooks:{A:get("hookA"),B:get("hookB")},payoff:get("payoff"),sound:get("sound")},
+    experiment:{change:get("change"),fixed:get("fixed"),primary,next_test:get("next")},snapshots:[]};
+  ensure(get("hookA").toLowerCase().replace(/\s+/g," ")!==get("hookB").toLowerCase().replace(/\s+/g," "),"Describe two different openings.");
+  const seen=new Set();
+  for(const s of study.research){
+    const key=s.date+" "+s.source;
+    ensure(!seen.has(key),"Remove the duplicate reference on "+s.date+".");seen.add(key);
+  }
+  for(const c of cuts){
+    if(get("status"+c)!=="measured")continue;
+    const s={variant:c,duration_s:length,post:get("post"+c),account:get("account"+c),audience:get("audience"+c),
+      hours:+get("hours"+c),source:get("source"+c),date:get("date"+c),curve:parseCurve(get("curve"+c),length,c)};
+    ensure(!study.snapshots.some(item=>item.post===s.post),"Give each published post a distinct code.");
+    if(get("watch"+c)!=="")s.avg_watch_s=+get("watch"+c);
+    if(get("shares"+c)!=="")s.shares=+get("shares"+c);
+    if(get("base"+c)!=="")s[base]=+get("base"+c);
+    study.snapshots.push(s);
+  }
+  const viewers=rows("reactions");
+  for(const r of viewers){
+    ensure(r.second==="" || +r.second<length,"A viewer timestamp is outside the cut.");
+    ensure(!/^[=+@-]/.test(r.note),"Begin a viewer paraphrase with words to keep the CSV safe to open.");
+  }
+  return {study,viewers,base};
+}
+function grouped(viewers,cut){
+  const answers=new Map();
+  for(const r of viewers.filter(r=>r.variant===cut)){
+    const theme=r.theme.toLowerCase(),key=theme+" "+r.viewer;
+    if(!answers.has(key))answers.set(key,{theme,reactions:new Set(),times:[]});
+    const item=answers.get(key);
+    item.reactions.add(r.reaction);
+    if(r.second!=="")item.times.push(+r.second);
+  }
+  return [...answers.values()].map(r=>({theme:r.theme,times:r.times,stance:r.reactions.size===1?[...r.reactions][0]:"mixed"}));
+}
+const n=x=>String(+x.toFixed(3));
+const shareRate=(s,base)=>s[base]>0 && s.shares!=null?+(1000*s.shares/s[base]).toFixed(3):null;
+function show({study,viewers,base}){
+  const box=$("report");
+  box.replaceChildren();
+  const line=t=>make("p",t,box);
+  const heading=t=>make("h3",t,box);
+  const [a,b]=study.snapshots;
+  const rateTitle="Shares per 1,000 "+(base==="reach"?"reached":"views");
+  const watch=study.experiment.primary==="avg_watch_s";
+  heading((fictional?"Fictional example · ":"")+(watch?"Average watch time":rateTitle));
+  if(!b)line("Await two measured posts. Preview reactions can guide an edit.");
+  else if(["account","audience","hours"].some(key=>a[key]!==b[key])){
+    line("Hold comparison. Account, audience or measurement age differs.");
+  }else{
+    const changes=[];
+    for(const [label,values] of [["Average watch (s)",[a.avg_watch_s,b.avg_watch_s]],[rateTitle,[shareRate(a,base),shareRate(b,base)]]]){
+      if(values.some(v=>v==null)){line(label+" · missing data");changes.push(null);continue;}
+      const diff=+(values[1]-values[0]).toFixed(4);
+      changes.push(diff);
+      line(label+" · B minus A  "+(diff>0?"+":"")+diff);
+      values.forEach((v,i)=>{
+        line(cuts[i]+"   "+n(v));
+        const bar=make("div","",box);bar.className="bar";
+        const fill=make("i","",bar);fill.className=i?"b":"a";
+        fill.style.width=100*v/(Math.max(...values)||1)+"%";
+      });
+    }
+    const delta=changes[watch?0:1];
+    if(delta==null)line("Primary measure unavailable. Keep both options open.");
+    else if(!delta)line("Primary measure tied. Try a different opening.");
+    else line("Retest "+(delta>0?"B":"A")+" on the primary measure. Separate posts give directional evidence.");
+    if(changes[0]*changes[1]<0)line("Watch time and sharing favor different cuts.");
+  }
+  for(const c of cuts){
+    const answers=grouped(viewers,c);
+    const people=new Set(viewers.filter(r=>r.variant===c).map(r=>r.viewer));
+    heading("Cut "+c+" · "+people.size+" responding viewer"+(people.size===1?"":"s"));
+    const counts=new Map();
+    for(const {theme,stance} of answers){
+      const key=theme+" · "+stance;
+      counts.set(key,(counts.get(key)||0)+1);
+    }
+    for(const [k,count] of counts)line(k+" × "+count);
+    const curve=study.snapshots.find(s=>s.variant===c)?.curve || [];
+    let drop=0,start,end;
+    for(let i=1;i<curve.length;i++){
+      const d=+(curve[i][1]-curve[i-1][1]).toFixed(4);
+      if(d<drop){drop=d;start=curve[i-1][0];end=curve[i][0];}
+    }
+    if(drop<0){
+      line("Check "+start+"–"+end+"s · "+drop+" percentage points. Largest observed drop between samples.");
+      const flags=new Map();
+      for(const r of answers){
+        if(["disliked","confused"].includes(r.stance) && r.times.some(t=>t>=start && t<=end)){
+          flags.set(r.theme,(flags.get(r.theme)||0)+1);
+        }
+      }
+      for(const [theme,count] of flags)line(count+" viewer"+(count===1?"":"s")+" flagged "+theme+" in this interval.");
+    }else line(curve.length?"No observed decline between samples.":"No retention samples for this cut.");
+  }
+  heading("Your next test");
+  line(study.experiment.next_test);
+  if(get("guard"))line("Reason to reconsider · "+get("guard"));
+  line("A time overlap cannot explain why a viewer left. Review the exact frames and recheck on a separate post.");
+}
+function csv(viewers){
+  const quote=v=>'"'+v.replaceAll('"','""')+'"';
+  return [reactionFields.join(","),...viewers.map(r=>reactionFields.map(k=>quote(r[k])).join(","))].join("\r\n")+"\r\n";
+}
+$("sheet").onsubmit=e=>{
+  e.preventDefault();
+  $("warning").textContent="";
+  try{
+    for(const elem of fields($("sheet"),"input,textarea")){
+      if(!elem.matches(":disabled") && elem.required && !elem.value.trim()){
+        elem.focus();throw new Error("Replace blank text with an observation.");
+      }
+    }
+    const result=collect();
+    show(result);
+    if(e.submitter?.value==="study")download("study.json",JSON.stringify(result.study,null,2),"application/json");
+    if(e.submitter?.value==="csv")download("viewers.csv",csv(result.viewers),"text/csv;charset=utf-8");
+  }catch(err){$("warning").textContent=err.message;}
+};
+</script>
+</body>
+</html>
